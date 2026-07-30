@@ -1,0 +1,106 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="com.vendorportal.vendorportal.controller.Dashboard"
+>
+    <Page>
+    <customHeader>
+        <Toolbar>
+
+            <Image
+                src="../image/alkem_logo.png"
+                width="85px"
+                height="75px"
+                decorative="false" />
+
+            <Title
+                text="Cost Sheet Vendor Dashboard"
+                level="H2"
+                class="sapUiSmallMarginBegin" />
+
+            <ToolbarSpacer />
+
+            <Label
+                text="Vendor Name :"
+                design="Bold"
+                class="sapUiTinyMarginEnd" />
+
+            <ComboBox
+                id="idVendor"
+                width="355px"
+                selectionChange="onVendorSelect"
+                items="{vendor>/Vendors}">
+
+                <core:Item
+                    key="{vendor>VendorCode}"
+                    text="{vendor>VendorCode} - {vendor>VendorName}" />
+
+            </ComboBox>
+
+        </Toolbar>
+    </customHeader>
+
+ 
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <HBox wrap="Wrap">
+                    <GenericTile
+                        header="Create Cost Sheet"
+                        subheader="Start a new product cost sheet"
+                        frameType="TwoByOne"
+                        press="onCreateCostSheet"
+                        class="sapUiSmallMargin">
+
+                        <TileContent>
+                            <ImageContent src="sap-icon://add-document" />
+                        </TileContent>
+
+                    </GenericTile>
+                    <GenericTile
+                        header="Pending Cost Sheets"
+                        subheader="Cost sheets awaiting review and processing"
+                        frameType="TwoByOne"
+                        press="onPendingCostSheets"
+                        class="sapUiSmallMargin"
+                    >
+                        <TileContent>
+                            <NumericContent
+                                value="{count>/Pending}"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile
+                        header="Reconsidered Cost Sheets"
+                        subheader="View reconsidered cost sheets and resubmit them"
+                        frameType="TwoByOne"
+                        class="sapUiSmallMargin"
+                    >
+                        <TileContent>
+                            <NumericContent value="{count>/Reconsidered}"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile
+                        header="Cost Sheets In Process"
+                        subheader="Track cost sheets currently under evaluation"
+                        frameType="TwoByOne"
+                        class="sapUiSmallMargin"
+                    >
+                        <TileContent>
+                            <NumericContent value="{count>/InProcess}"/>
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile
+                        header="Approved Cost Sheets"
+                        subheader="View Approved Cost sheets "
+                        frameType="TwoByOne"
+                        class="sapUiSmallMargin"
+                    >
+                        <TileContent>
+                            <NumericContent value="{count>/Approved}"/>
+                        </TileContent>
+                    </GenericTile>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZVENDOR_COST_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZVENDOR_CS_HDR" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Mandt"/>
+                    <PropertyRef Name="CsId"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CsId" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="CS_ID" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestNo" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Req NO" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProductName" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Product Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FgCode" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Fin Cod" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GenericName" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Generic Name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DosageForm" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Dosage Form" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PackSize" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Pack Size" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BatchSize" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Batch Size" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LabelClaim" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Label Claim" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="YieldPercent" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="0" sap:unicode="false" sap:label="Yield Percentage" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uom" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="VendorCode" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Vendor code" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="VendorName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Vendor name" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="VendorEmail" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Vendor Email" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RefReqNo" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Ref Req No" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Qty" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="QUANTITY" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RmTotal" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="RM_TOTAL" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PmTotal" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="PM_TOTAL" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RmCostPack" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="RM_COST_PK" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PmCostPack" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="PM_COST_PACK" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CcPc" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="CC_PC" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TestCharges" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="Test Charges" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Freight" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="FREIGHT" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Gift" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="GFT" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CostPerPack" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="COST_PER_PK" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarginPerc" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="0" sap:unicode="false" sap:label="MARGIN_PERC" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarginValue" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="MARGIN_VAL" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FinalCost" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="FINAL_COST" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="VendorRemarks" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="VENDOR_REMARKS" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApprovalRemarks" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="APPROVAL_REMARKS" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Status" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erdat" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Created On" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Erzet" Type="Edm.Time" Nullable="false" Precision="0" sap:unicode="false" sap:label="Time" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ernam" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Created By" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aedat" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Changed On" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aezet" Type="Edm.Time" Nullable="false" Precision="0" sap:unicode="false" sap:label="Time of change" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Aenam" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Changed By" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ZVENDOR_CS_RM" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Mandt"/>
+                    <PropertyRef Name="CsId"/>
+                    <PropertyRef Name="LineNo"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CsId" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="CS_ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LineNo" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="LINE NO" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemCode" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="ITEM_CODE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RawMaterial" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Raw Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uom" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="Qty" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="QUANTITY" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rate" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="RATE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Amount" Type="Edm.Decimal" Nullable="false" Precision="16" Scale="3" sap:unicode="false" sap:unit="Waers" sap:label="Value (8,2)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="150" sap:unicode="false" sap:label="Comment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ZVENDOR_CS_PM" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Mandt"/>
+                    <PropertyRef Name="CsId"/>
+                    <PropertyRef Name="LineNo"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CsId" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="CS_ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LineNo" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="LINE NO" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemCode" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="ITEM_CODE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PackMaterial" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="PK Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uom" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="Qty" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="QUANTITY" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rate" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="4" sap:unicode="false" sap:label="RATE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Amount" Type="Edm.Decimal" Nullable="false" Precision="24" Scale="3" sap:unicode="false" sap:unit="Waers" sap:label="Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="150" sap:unicode="false" sap:label="Comment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZVENDOR_COST_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZVENDOR_CS_HDRSet" EntityType="ZVENDOR_COST_SRV.ZVENDOR_CS_HDR" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ZVENDOR_CS_RMSet" EntityType="ZVENDOR_COST_SRV.ZVENDOR_CS_RM" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ZVENDOR_CS_PMSet" EntityType="ZVENDOR_COST_SRV.ZVENDOR_CS_PM" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="https://sandbox-app.alkemerp.com:8001/sap/opu/odata/sap/ZVENDOR_COST_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://sandbox-app.alkemerp.com:8001/sap/opu/odata/sap/ZVENDOR_COST_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

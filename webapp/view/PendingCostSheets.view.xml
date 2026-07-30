@@ -1,0 +1,113 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="com.vendorportal.vendorportal.controller.PendingCostSheets"
+>
+    <Page
+        title="All Cost Sheets">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Button text="Back" press="onBack"></Button>
+                
+                <ScrollContainer
+                    horizontal="true"
+                    vertical="false"
+                    width="100%"
+                    class="sapUiMediumMarginTop"
+                >
+
+                    <Table
+                        id="pendingTable"
+                        width="1400px"
+                        fixedLayout="false"
+                        items="{local>/CostSheets}"
+                    >
+                        <columns>
+                            <Column width="18rem">
+                                <Text text="Cost Sheet ID" />
+                            </Column>
+                            <Column width="18rem">
+                                <Text text="REQUEST NO" />
+                            </Column>
+                            <Column width="20rem">
+                                <Text text="GENERIC NAME" />
+                            </Column>
+                            <Column width="15rem">
+                                <Text text="DOSAGE FORM" />
+                            </Column>
+                            <Column width="15rem">
+                                <Text text="LABEL CLAIM" />
+                            </Column>
+                            <Column width="12rem">
+                                <Text text="PACK SIZE" />
+                            </Column>
+                            <Column width="14rem">
+                                <Text text="BATCH SIZE" />
+                            </Column>
+                            <Column width="8rem">
+                                <Text text="YIELD" />
+                            </Column>
+                            <Column width="10rem">
+                                <Text text="FINAL COST" />
+                            </Column>
+                            <Column width="8rem">
+                                <Text text="STATUS" />
+                            </Column>
+                            <Column width="15rem">
+                                <Text text="REQUEST DATE" />
+                            </Column>
+                            <Column width="8rem">
+                                <Text text="ACTION" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{local>CsId}" />
+                                    <Text text="{local>RequestNo}" />
+
+                                    <Text text="{local>GenericName}" />
+
+                                    <Text text="{local>DosageForm}" />
+
+                                    <Text text="{local>LabelClaim}" />
+
+                                    <Text text="{local>PackSize}" />
+
+                                    <Text text="{local>BatchSize}" />
+
+                                    <Text text="{local>YieldPercent}" />
+
+                                    <ObjectNumber
+                                        number="{local>FinalCost}"
+                                        unit="INR"
+                                    />
+
+                                    <ObjectStatus
+                                        text="{local>Status}"
+                                        state="Success"
+                                    />
+                                    <Text
+                                        text="{
+                                            path: 'local>Erdat',
+                                            type: 'sap.ui.model.type.Date',
+                                            formatOptions: {
+                                                pattern: 'dd.MM.yyyy'
+                                            }
+                                        }"
+                                    />
+                                    <Button
+                                        text="View"
+                                        icon="sap-icon://show"
+                                        type="Neutral"
+                                        press="onViewCostSheet"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </ScrollContainer>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

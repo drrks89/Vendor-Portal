@@ -1,0 +1,315 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    controllerName="com.vendorportal.vendorportal.controller.CreateCostSheet"
+>
+    <Page
+        title="Create Cost Sheet"
+        showNavButton="true"
+        navButtonPress="onBack"
+    >
+        <content>
+            <VBox class="sapUiMediumMargin ">
+                <Panel headerText="Product Details">
+                    <layout:Grid
+                        xmlns:layout="sap.ui.layout"
+                        defaultSpan="XL6 L6 M6 S12"
+                    >
+                        <!--  Row 1  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Product Name" />
+                            <Input value="{local>/productName}" />
+                        </VBox>
+                        <VBox>
+                            <Label text="Generic Name" />
+                            <Input value="{local>/genericName}" />
+                        </VBox>
+                        <!--  Row 2  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Dosage Form" />
+                            <Input
+                                value="{local>/dosageForm}"
+                                placeholder="e.g. Tablet, Capsule, Syrup"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="Pack Size" />
+                            <Input value="{local>/packSize}" />
+                        </VBox>
+                        <!--  Row 3  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Batch Size" />
+                            <Input
+                                type="Number"
+                                value="{local>/batchSize}"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="Label Claim" />
+                            <Input
+                                value="{local>/labelClaim}"
+                                placeholder="e.g. 500 mg, 10 mg/5 mL"
+                            />
+                        </VBox>
+                        <!--  Row 4  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="UOM" />
+                            <Input
+                                value="{local>/uom}"
+                                placeholder="e.g. Kg, L, Nos"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="Yield Percentage" />
+                            <Input
+                                type="Number"
+                                value="{local>/yieldPercentage}"
+                            />
+                        </VBox>
+                    </layout:Grid>
+                </Panel>
+                <Panel class="sapUiMediumMarginTop">
+                    <Toolbar>
+                        <Title text="Raw Materials (RM)" />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Add Row"
+                            icon="sap-icon://add"
+                            type="Success"
+                            press="onAddRM"
+                        />
+                    </Toolbar>
+                    <Table items="{local>/rawMaterials}">
+                        <columns>
+                            <Column>
+                                <Text text="Sr.No." />
+                            </Column>
+                            <Column>
+                                <Text text="Raw Material" />
+                            </Column>
+                            <Column>
+                                <Text text="UOM" />
+                            </Column>
+                            <Column>
+                                <Text text="Qty" />
+                            </Column>
+                            <Column>
+                                <Text text="Cost" />
+                            </Column>
+                            <Column>
+                                <Text text="Amount" />
+                            </Column>
+                            <Column>
+                                <Text text="Actions" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Input value="{local>serialNo}" />
+                                    <Input value="{local>materialName}" />
+                                    <Input value="{local>uom}" />
+                                    <Input
+                                        type="Number"
+                                        value="{local>qty}"
+                                        change="onCalculate"
+                                    />
+                                    <Input
+                                        type="Number"
+                                        value="{local>rate}"
+                                        change="onCalculate"
+                                    />
+                                    <Text text="{local>amount}" />
+                                    <Button
+                                        icon="sap-icon://delete"
+                                        type="Reject"
+                                        press="onDeleteRM"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+                <Panel class="sapUiMediumMarginTop">
+                    <Toolbar>
+                        <Title text="Packing Materials (PM)" />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Add Row"
+                            icon="sap-icon://add"
+                            type="Success"
+                            press="onAddPM"
+                        />
+                    </Toolbar>
+                    <Table items="{local>/packingMaterials}">
+                        <columns>
+                            <Column>
+                                <Text text="Sr.No" />
+                            </Column>
+                            <Column>
+                                <Text text="Packaging Material" />
+                            </Column>
+                            <Column>
+                                <Text text="UOM" />
+                            </Column>
+                            <Column>
+                                <Text text="Qty" />
+                            </Column>
+                            <Column>
+                                <Text text="Cost" />
+                            </Column>
+                            <Column>
+                                <Text text="Amount" />
+                            </Column>
+                            <Column>
+                                <Text text="Action" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Input value="{local>serialNo}" />
+                                    <Input value="{local>materialName}" />
+                                    <Input value="{local>uom}" />
+                                    <Input
+                                        type="Number"
+                                        value="{local>qty}"
+                                        change="onCalculate"
+                                    />
+                                    <Input
+                                        type="Number"
+                                        value="{local>rate}"
+                                        change="onCalculate"
+                                    />
+                                    <Text text="{local>amount}" />
+                                    <Button
+                                        icon="sap-icon://delete"
+                                        type="Reject"
+                                        press="onDeletePM"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+                <Panel
+                    headerText="Final Costing"
+                    class="sapUiMediumMarginTop"
+                >
+                    <layout:Grid
+                        xmlns:layout="sap.ui.layout"
+                        defaultSpan="XL6 L6 M6 S12"
+                    >
+                        <!--  Row 1  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="RM Cost Per Pack" />
+                            <Input
+                                value="{local>/rmTotal}"
+                                editable="false"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="PM Cost Per Pack" />
+                            <Input
+                                value="{local>/pmTotal}"
+                                editable="false"
+                            />
+                        </VBox>
+                        <!--  Row 2  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="CC/PC" />
+                            <Input
+                                type="Number"
+                                value="{local>/ccPc}"
+                                liveChange="onCalculate"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="Testing Charges" />
+                            <Input
+                                type="Number"
+                                value="{local>/fillingCharges}"
+                                liveChange="onCalculate"
+                            />
+                        </VBox>
+                        <!--  Row 3  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Gift (If Any)" />
+                            <Input
+                                type="Number"
+                                value="{local>/giftAmount}"
+                                liveChange="onCalculate"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="Outward Freight" />
+                            <Input
+                                type="Number"
+                                value="{local>/outwardFreight}"
+                                liveChange="onCalculate"
+                            />
+                        </VBox>
+                        <!--  Row 4  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Cost Per Pack" />
+                            <Input
+                                value="{local>/costPerPack}"
+                                editable="false"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="Margin Percentage" />
+                            <Input
+                                type="Number"
+                                value="{local>/marginPercentage}"
+                                liveChange="onCalculate"
+                            />
+                        </VBox>
+                        <!--  Row 5  -->
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Margin (Calculated)" />
+                            <Input
+                                value="{local>/marginValue}"
+                                editable="false"
+                            />
+                        </VBox>
+                        <VBox>
+                            <Label text="Final Cost Per Pack" />
+                            <Input
+                                value="{local>/finalCostPerPack}"
+                                editable="false"
+                            />
+                        </VBox>
+                        <!--  Remarks Full Width  -->
+                    </layout:Grid>
+                </Panel>
+                <VBox class="sapUiSmallMargin">
+                    <Text text="Remarks" />
+                    <TextArea
+                        value="{local>/remarks}"
+                        rows="5"
+                        width="100%"
+                    />
+                </VBox>
+            </VBox>
+        </content>
+        <HBox
+            justifyContent="End"
+            class="sapUiMediumMarginTop sapUiMediumMarginBottom "
+        >
+            <Button
+                text="Cancel"
+                press="onCancel"
+                class="sapUiTinyMarginEnd"
+            />
+            <Button
+                text="Submit"
+                type="Emphasized"
+                press="onSubmit"
+                class="sapUiLargeMarginEnd"
+            />
+        </HBox>
+    </Page>
+</mvc:View>

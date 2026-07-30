@@ -1,0 +1,163 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "com.vendorportal.vendorportal",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.28.0",
+      "toolsId": "003c3239-91cd-4e80-b02a-f18496511d64"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZVENDOR_COST_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "zvendorportal-display": {
+          "semanticObject": "zvendorportal",
+          "action": "display",
+          "title": "{{zvendorportal-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.150.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.vendorportal.vendorportal.i18n.i18n"
+        }
+      },
+      "": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": false
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.vendorportal.vendorportal.view",
+        "async": true,
+        "viewPath": "com.vendorportal.vendorportal.view"
+      },
+      "routes": [
+        {
+          "name": "RouteDashboard",
+          "pattern": ":?query:",
+          "target": [
+            "TargetDashboard"
+          ]
+        },
+        {
+          "name": "RouteCreateCostSheet",
+          "pattern": "CreateCostSheet",
+          "target": [
+            "TargetCreateCostSheet"
+          ]
+        },
+        {
+          "name": "RoutePendingCostSheets",
+          "pattern": "PendingCostSheets",
+          "target": [
+            "TargetPendingCostSheets"
+          ]
+        },
+        {
+          "name": "RouteCostSheetView",
+          "pattern": "costsheet/{VendorCode}/{CsId}",
+          "target": [
+            "TargetCostSheetView"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetDashboard": {
+          "id": "Dashboard",
+          "name": "Dashboard"
+        },
+        "TargetCreateCostSheet": {
+          "id": "CreateCostSheet",
+          "name": "CreateCostSheet"
+        },
+        "TargetPendingCostSheets": {
+          "id": "PendingCostSheets",
+          "name": "PendingCostSheets"
+        },
+        "TargetCostSheetView": {
+          "id": "CostSheetView",
+          "name": "CostSheetView"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.vendorportal.vendorportal.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
